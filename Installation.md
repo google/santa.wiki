@@ -1,4 +1,4 @@
-There are two methods for installing Santa:
+There are two methods for installing Santa
 
 ## Package
 
