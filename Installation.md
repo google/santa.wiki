@@ -13,5 +13,6 @@ If you're building Santa yourself and would like to generate your own package, t
 This method is most appropriate if you're just testing on a couple of machines, particularly if you're building Santa yourself. Once you've downloaded a release tarball from the Releases page:
 
 `cd santa-*/conf
+
 sudo ./install.sh
 `
