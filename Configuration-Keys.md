@@ -12,12 +12,6 @@ In `MONITOR` mode the client will only block binaries that are in the database a
 
 In `LOCKDOWN` mode the client will deny any binary that does not have an Allow rule (either for the binary or the code-signing certificate).
 
-### DebugLogging
-
-If `DebugLogging` is set to `True`, debug logging will be enabled in `santad` and `santactl`. This does not affect `santa-driver`.
-
-Debug logging is generally not useful unless you're having trouble.
-
 # Sync Keys
 
 ### SyncBaseURL
