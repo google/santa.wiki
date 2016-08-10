@@ -5,11 +5,11 @@ Download the latest [release](https://github.com/google/santa/releases) and inst
 ```
 santactl rule --blacklist --path /usr/bin/yes --message "NO"
 ```
-If you then try to run `yes`, you'll see a window appear saying the application has been blocked from running, with the message 'NO'. That window also enables the end user to mute further notifications for that binary and not cause prompts for 24 hours. The terminal will echo the configured message as well, and you would need to control-c the command to get back to a prompt.
+If you then try to run `yes`, you'll see a window appear saying the application has been blocked from running, with the message 'NO'. That window also enables the end user to mute further notifications for that binary and not cause prompts for 24 hours.
 
-There are two other ways besides the sha 256 hash 'fingerprint' a binary for Santa to block (or whitelist): certificate based (if it is signed), and presence at a filesystem path. It is important to know the way these rules are evaluated and interact, so this guide walks through what to expect:
+There are two other ways besides the SHA-256 hash 'fingerprint' a binary for Santa to block (or whitelist): certificate based (if it is signed) and presence at a filesystem path. It is important to know the way these rules are evaluated and interact, so this guide walks through what to expect:
 
-When in the default MONITOR mode, first the rules database will check if there is a blacklist entry for a fingerprint of the binary, which is considered the highest-priority. If there isn't one, it will check for a blacklist entry for the certificate the binary is signed with (if it is signed). Finally, it will check for a blacklist entry for the path the executable is launched from. At each step, if a whitelist entry exists at a higher-priority level, that will be the rule that is evaluated first to allow the binary to launch.
+When in the default MONITOR mode, first the rules database will check if there is an entry for a fingerprint of the binary, which is considered the highest-priority. If there isn't one, it will check for an entry for the certificate the binary is signed with (if it is signed). Finally, it will check for a blacklist entry for the path the executable is launched from. At each step, if an entry exists at a higher-priority level, that will be the rule that is evaluated first to allow the binary to launch.
 
 In LOCKDOWN mode, it follows the same path, but instead looks for a **whitelist** entry, and will only allow the binary to run if an applicable rule is found.
 
