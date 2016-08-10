@@ -16,13 +16,13 @@ In LOCKDOWN mode, it follows the same path, but instead looks for a **whitelist*
 As a result, you can blacklist all apps by a particular software vendor, but allow one specific 'known-good' version. Or, if you'd like to block executions from a users home folder but still allow those with a signing certificate in the whitelist, that will similarly evaluate to allow a 'safe' app to be launched.
 
 Recommended Deployment
-======================  
-Before blacklisting or explicitly whitelisting any apps, it is recommended running this for a trial period with all expected apps installed in order to catch autoupdaters, sync processes, and helper apps for thing like video conferencing. In `/var/log/santa.log` you will see certs and binary fingerprints, which you should aggregate with any log collector available to you. Please note the asl.conf may cause the old logs to be purged in a shorter span than you'd need to tell the full extent of apps in use, see [here](https://github.com/google/santa/wiki/Configuration#Logging_Configuration) for that configuration.
+======================
+Before blacklisting or explicitly whitelisting any apps, it is recommended running this for a trial period with all expected apps installed in order to catch autoupdaters, sync processes, and helper apps for thing like video conferencing. In `/var/log/santa.log` you will see certs and binary fingerprints, which you should aggregate with any log collector available to you. Please note the `asl.conf` configuration may cause the old logs to be purged in a shorter span than you'd need to tell the full extent of apps in use, see [here](https://github.com/google/santa/wiki/Configuration#Logging_Configuration) for that configuration.
 
 Using a sync server enables rules to be dynamically customized for individuals or groups, but while Google's server implementation hasn't yet been released, we hope `santactl` can support different use cases in the meantime. For example, you could use the following steps to prepare for LOCKDOWN mode by distributing certificates of common vendors:
 
 1.  Stop the santad daemon with `sudo launchctl unload /Library/LaunchDaemons/com.google.santad.plist`
-2.  Use the `santactl` tool to add `--whitelist --certificate` rules from the cert_sha256 entries logged above, or manually generated with `santactl fileinfo </path/to/binary>` and looking at the first 'SHA-256' entry. Optionally, you can also verify it has been applied successfully by running `santactl fileinfo <path/to/app>` and checking the Rule field. 
+2.  Use the `santactl` tool to add `--whitelist --certificate` rules from the cert_sha256 entries logged above, or manually generated with `santactl fileinfo </path/to/binary>` and looking at the first 'SHA-256' entry. Optionally, you can also verify it has been applied successfully by running `santactl fileinfo <path/to/app>` and checking the Rule field.
 3.  _**Only after running sufficient trials to catch all of the software that your org uses!**_ you can start by restricting the launching of apps from all users home folders with the following:
 
 ```
