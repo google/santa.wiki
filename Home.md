@@ -26,6 +26,6 @@ Using a sync server enables rules to be dynamically customized for individuals o
 3.  _**Only after running sufficient trials to catch all of the software that your org uses!**_ you can start by restricting the launching of apps from all users home folders with the following:
 
 ```
-sudo defaults write /var/db/santa/config.plist BlacklistRegex "'^(?:/Users)/.*'"
+sudo defaults write /var/db/santa/config.plist BlacklistRegex '^(?:/Users)/.*'
 ```
 _**Unless you like angry phonecalls from coworkers and helpdesk tickets...**_  Please exercise care, and visit [here](https://github.com/google/santa/wiki/Configuration) for further configuration options.
