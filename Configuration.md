@@ -84,4 +84,8 @@ Consider 'muting' entries that do not provide helpful information (e.g. GitHub D
 ? [= Facility com.google.santa] claim
 ```
 
+Once you've changed the file, you'll need to tell syslogd to re-read the config:
+
+```sudo killall -HUP syslogd```
+
 See also [FileChangesRegex](https://github.com/google/santa/wiki/Configuration#FileChangesRegex) above for additional considerations.
