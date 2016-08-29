@@ -21,7 +21,7 @@ The regex must always include a ^ to anchor matches at the beginning of the path
 include a ^ at the beginning, it will be prepended.
 
 ```
-sudo defaults write /var/db/santa/config.plist BlacklistRegex '^(?:/Users)/.*'
+sudo defaults write /var/db/santa/config.plist BlacklistRegex "'^(?:/Users)/.*'"
 ```
 
 ### FileChangesRegex
