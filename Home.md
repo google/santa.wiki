@@ -22,7 +22,7 @@ Before blacklisting or explicitly whitelisting any apps, it is recommended runni
 Using a sync server enables rules to be dynamically customized for individuals or groups, but while Google's server implementation hasn't yet been released, we hope `santactl` can support different use cases in the meantime. For example, you could use the following steps to prepare for LOCKDOWN mode by distributing certificates of common vendors:
 
 1.  Stop the santad daemon with `sudo launchctl unload /Library/LaunchDaemons/com.google.santad.plist`
-2.  Use the `santactl` tool to add `--whitelist --certificate` rules from the cert_sha256 entries logged above, or manually generated with `santactl fileinfo </path/to/binary>` and looking at the first 'SHA-256' entry. Optionally, you can also verify it has been applied successfully by running `santactl fileinfo <path/to/app>` and checking the Rule field.
+2.  Use the `santactl` tool to add `--whitelist --certificate` rules from the cert_sha256 entries logged above, or manually generated with `santactl fileinfo --key SHA-256 --cert-index 1 </path/to/binary>` and looking at the first 'SHA-256' entry. Optionally, you can also verify it has been applied successfully by running `santactl fileinfo <path/to/app>` and checking the Rule field.
 3.  _**Only after running sufficient trials to catch all of the software that your org uses!**_ you can start by restricting the launching of apps from all users home folders with the following:
 
 ```
