@@ -3,7 +3,7 @@ Getting Started
 Download the latest [release](https://github.com/google/santa/releases) and install it. As a (contrived) example, you can test Santa's functionality by blacklisting the command-line tool 'yes' through running the following command:
 
 ```
-santactl rule --blacklist --path /usr/bin/yes --message "NO"
+sudo santactl rule --blacklist --path /usr/bin/yes --message "NO"
 ```
 If you then try to run `yes`, you'll see a window appear saying the application has been blocked from running, with the message 'NO'. That window also enables the end user to mute further notifications for that binary and not cause prompts for 24 hours.
 
