@@ -15,6 +15,21 @@ In LOCKDOWN mode, it follows the same path, but instead looks for a **whitelist*
 
 As a result, you can blacklist all apps by a particular software vendor, but allow one specific 'known-good' version. Or, if you'd like to block executions from a users home folder but still allow those with a signing certificate in the whitelist, that will similarly evaluate to allow a 'safe' app to be launched.
 
+**Examples:**
+
+Whitelist an application by its signing certificate, so it and all future versions will be whitelisted:
+
+```
+sudo santactl rule --whitelist --certificate --path /Applications/1Password.app
+```
+
+Blacklist a certificate but allow a specific binary signed with that cert:
+
+```
+sudo santactl rule --blacklist --certificate --path "/Applications/BT Sync.app"
+sudo santactl rule --whitelist --path "/Applications/BT Sync.app"
+```
+
 Recommended Deployment
 ======================
 Before blacklisting or explicitly whitelisting any apps, it is recommended running this for a trial period with all expected apps installed in order to catch autoupdaters, sync processes, and helper apps for thing like video conferencing. In `/var/log/santa.log` you will see certs and binary fingerprints, which you should aggregate with any log collector available to you. Please note the `asl.conf` configuration may cause the old logs to be purged in a shorter span than you'd need to tell the full extent of apps in use, see [here](https://github.com/google/santa/wiki/Configuration#Logging_Configuration) for that configuration.
